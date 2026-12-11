@@ -1,0 +1,19 @@
+digraph G {
+ graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.5, ranksep=0.34, fontname="DejaVu Sans", label="Proposed barbell squat assessment pipeline", labelloc=t, fontsize=19];
+ node [shape=box, style="rounded,filled", color="#486581", fillcolor="#edf3f8", fontname="DejaVu Sans", fontsize=11, margin="0.20,0.12"];
+ edge [color="#64748b", arrowsize=0.75];
+ subgraph cluster_train {label="Model training (local)"; fontsize=13; fontname="DejaVu Sans"; color="#b5c6d3"; style=rounded;
+ data [label="Original temporal sequences
+JSON and CSV"]; audit [label="Inspect features and labels"]; split [label="Split original repetitions
+Train / validation / test"]; prep [label="Resample + fit normalization
+Training data only"]; lstm [label="Independent Keras LSTM
+Train and select on validation"]; data->audit->split->prep->lstm; }
+ subgraph cluster_video {label="Video inference"; fontsize=13; fontname="DejaVu Sans"; color="#b5c6d3"; style=rounded;
+ video [label="Authorized side-view video
+One barbell squat repetition"]; cv [label="OpenCV frame extraction"]; pose [label="MediaPipe Pose landmarks"]; features [label="Compatible temporal features"]; transform [label="Apply saved preprocessing"]; video->cv->pose->features->transform; }
+ model [label="Selected trained LSTM", fillcolor="#dceee7", color="#3c7965"]; eval [label="Held-out test evaluation
+Compare majority baseline"]; pred [label="Valid / invalid prediction
+Score + annotated video", fillcolor="#dceee7", color="#3c7965"];
+ lstm->model; transform->model; model->eval; model->pred; prep->transform [style=dashed,label=" saved config",fontname="DejaVu Sans",fontsize=9,constraint=false];
+ {rank=same; data; video;} {rank=same; eval; pred;}
+}

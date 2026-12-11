@@ -1,0 +1,9 @@
+# Provisional: replace with verified versions after runtime checks.
+tensorflow
+keras
+mediapipe
+opencv-contrib-python
+numpy
+pandas
+scikit-learn
+matplotlib

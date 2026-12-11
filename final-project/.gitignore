@@ -1,0 +1,31 @@
+# Restricted or private research material
+/data/
+/datasets/
+/private/
+/source_dataset/
+/Squat_Evaluation/
+/checkpoints/
+/local_outputs/
+/runtime_versions.txt
+*.npz
+*.npy
+/models/*
+!/models/.gitkeep
+/demo/*
+!/demo/.gitkeep
+*.keras
+*.h5
+*.joblib
+*.pkl
+*.mp4
+*.mov
+*.avi
+*.task
+# Python / notebook environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.DS_Store
